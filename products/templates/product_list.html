@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Display</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .product-card { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Available Products</h1>
+
+    <!-- Loop through products passed from the view -->
+    {% for product in products %}
+        <div class="product-card">
+            {{ product.name }} - ₱{{ product.price }}<br>
+            <small><i>{{ product.product_info }}</i></small>
+        </div>
+    {% empty %}
+        <p>No products found.</p>
+    {% endfor %}
+</body>
+</html>
